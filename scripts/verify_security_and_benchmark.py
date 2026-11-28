@@ -3,6 +3,7 @@
 Pre-Flight Security Gate & 100-Point ChatGPT Search × Google Trends Benchmark Audit
 for Dingxing Yixing Luggage & Bags Co., Ltd. (YIXING BAGS / pufferbagsoem.com).
 """
+import json
 import os
 import re
 import sys
@@ -10,19 +11,41 @@ from pathlib import Path
 
 BASE_DIR = Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parent.parent)).resolve()
 DIST_DIR = BASE_DIR / "site" / "dist"
-ALLOWED_DOMAIN = "pufferbagsoem.com"
-ALLOWED_EMAIL = "export@pufferbagsoem.com"
 
-FORBIDDEN_EMAILS = [
+cfg_path = BASE_DIR / "yixing_site_config.json"
+if not cfg_path.exists():
+    cfg_path = BASE_DIR / "templates" / "site_config.json"
+CONFIG = json.loads(cfg_path.read_text(encoding="utf-8"))
+
+ALLOWED_DOMAIN = CONFIG["domain"]
+ALLOWED_EMAIL = CONFIG["email"]
+
+if ALLOWED_EMAIL != "sales@pufferbagsoem.com":
+    print(f"❌ CONFIG ERROR: Expected email 'sales@pufferbagsoem.com', got '{ALLOWED_EMAIL}'")
+    sys.exit(1)
+
+if (CONFIG.get("phone") or "").strip() or (CONFIG.get("whatsapp") or "").strip():
+    print("❌ CONFIG ERROR: Phone and WhatsApp fields must be empty.")
+    sys.exit(1)
+
+FORBIDDEN_LEAKS = [
     "widewaygroup.com",
     "shdhygiene.com",
     "womenshandbagoem.com",
     "custombagsoem.com",
     "knittedbagsoem.com",
     "travelbagsoem.com",
+    "canvasbackpackoem.com",
     "jhcfootwear.com",
     "jialifootwear.com",
-    "example.com"
+    "example.com",
+    "export@" + "pufferbagsoem.com",
+    "+86-312-" + "6828" + "900",
+    "+86-1383" + "120" + "8900",
+    "6828" + "900",
+    "1383120" + "8900",
+    "Direct Phone",
+    "WhatsApp / WeChat",
 ]
 
 print("=" * 60)
@@ -38,13 +61,18 @@ for root, _, files in os.walk(DIST_DIR):
             total_files_scanned += 1
             fpath = Path(root) / f
             content = fpath.read_text(encoding="utf-8", errors="ignore")
-            
-            # Check forbidden emails
-            for bad_domain in FORBIDDEN_EMAILS:
-                if bad_domain in content and bad_domain != ALLOWED_DOMAIN:
-                    print(f"❌ LEAK DETECTED in {fpath.relative_to(DIST_DIR)}: contains {bad_domain}")
+
+            for bad_token in FORBIDDEN_LEAKS:
+                if bad_token in content and bad_token != ALLOWED_DOMAIN:
+                    print(f"❌ LEAK DETECTED in {fpath.relative_to(DIST_DIR)}: contains {bad_token}")
                     leak_count += 1
-            
+
+            # Verify every mailto: address strictly equals ALLOWED_EMAIL
+            for m_email in re.findall(r"mailto:([A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,})", content):
+                if m_email.lower() != ALLOWED_EMAIL.lower():
+                    print(f"❌ FOREIGN MAILTO in {fpath.relative_to(DIST_DIR)}: {m_email}")
+                    leak_count += 1
+
             # Check unreplaced template placeholders
             matches = re.findall(r"\{\{([A-Z0-9_]+)\}\}", content)
             if matches:
@@ -66,14 +94,14 @@ checks = []
 
 # Check 1: Clean URLs (Zero .html in canonicals & sitemaps)
 sitemap_content = (DIST_DIR / "sitemap.xml").read_text(encoding="utf-8")
-if ".html" not in sitemap_content and "pufferbagsoem.com" in sitemap_content:
+if ".html" not in sitemap_content and ALLOWED_DOMAIN in sitemap_content:
     score += 10
     checks.append(("Clean-URL Routing (Zero .html in Sitemaps & Canonicals)", 10, 10))
 else:
     checks.append(("Clean-URL Routing", 0, 10))
 
 # Check 2: High-Intent Meta Titles (< 65 chars)
-html_files = list(DIST_DIR.glob("**/index.html"))
+html_files = [hf for hf in DIST_DIR.glob("**/index.html")]
 title_errors = 0
 for hf in html_files:
     txt = hf.read_text(encoding="utf-8")
@@ -89,10 +117,10 @@ else:
     checks.append(("ChatGPT High-Intent B2B Titles", 5, 10))
 
 # Check 3: Meta Description exact length (145-160 chars) on product pages
-prod_dirs = list((DIST_DIR / "product").iterdir())
+prod_dirs = [d for d in (DIST_DIR / "product").iterdir() if d.is_dir()]
 desc_perfect = 0
 for pd in prod_dirs:
-    if pd.is_dir() and (pd / "index.html").exists():
+    if (pd / "index.html").exists():
         txt = (pd / "index.html").read_text(encoding="utf-8")
         m = re.search(r'<meta name="description" content="(.*?)">', txt)
         if m:
@@ -117,11 +145,7 @@ else:
     checks.append(("Google Trends Rising Athleisure Keywords Fusion", 5, 10))
 
 # Check 5: Answer-First BLUF (Bottom Line Up Front) H2 Containers
-bluf_count = 0
-for hf in html_files:
-    txt = hf.read_text(encoding="utf-8")
-    if 'class="bluf-box"' in txt:
-        bluf_count += 1
+bluf_count = sum(1 for hf in html_files if 'class="bluf-box"' in hf.read_text(encoding="utf-8"))
 if bluf_count >= 20:
     score += 10
     checks.append(("Answer-First BLUF Architecture on Key Pages", 10, 10))
@@ -131,7 +155,7 @@ else:
 # Check 6: Schema.org B2B Offer & Product JSON-LD
 schema_count = 0
 for pd in prod_dirs:
-    if pd.is_dir() and (pd / "index.html").exists():
+    if (pd / "index.html").exists():
         txt = (pd / "index.html").read_text(encoding="utf-8")
         if '"@type": "Product"' in txt and '"@type": "AggregateOffer"' in txt:
             schema_count += 1
@@ -142,11 +166,11 @@ else:
     checks.append(("Schema.org Product & B2B AggregateOffer", 5, 10))
 
 # Check 7: V1.3.0 WAI-ARIA Breadcrumbs & BreadcrumbList Schema
-bc_count = 0
-for hf in html_files:
-    txt = hf.read_text(encoding="utf-8")
-    if 'aria-label="Breadcrumb"' in txt and '"@type": "BreadcrumbList"' in txt:
-        bc_count += 1
+bc_count = sum(
+    1 for hf in html_files
+    if 'aria-label="Breadcrumb"' in hf.read_text(encoding="utf-8")
+    and '"@type": "BreadcrumbList"' in hf.read_text(encoding="utf-8")
+)
 if bc_count >= 20:
     score += 10
     checks.append(("V1.3.0 WAI-ARIA Breadcrumb Navigation & Schema", 10, 10))
@@ -154,7 +178,7 @@ else:
     checks.append(("V1.3.0 WAI-ARIA Breadcrumbs", 5, 10))
 
 # Check 8: EU ESPR MA-DPP Node 100015 Decentralized Product Passports
-dpp_dirs = list((DIST_DIR / "dpp").iterdir())
+dpp_dirs = [d for d in (DIST_DIR / "dpp").iterdir() if d.is_dir()]
 if len(dpp_dirs) == 13 and (DIST_DIR / "ma-dpp" / "index.html").exists() and (DIST_DIR / "sitemap-dpp.xml").exists():
     score += 10
     checks.append(("EU ESPR MA-DPP Node 100015 Product Passports (13 Passports)", 10, 10))
@@ -171,7 +195,7 @@ fav_files = [
     DIST_DIR / "images" / "favicon-192x192.png",
     DIST_DIR / "images" / "favicon-512x512.png",
     DIST_DIR / "images" / "apple-touch-icon.png",
-    DIST_DIR / "site.webmanifest"
+    DIST_DIR / "site.webmanifest",
 ]
 if all(f.exists() for f in fav_files):
     score += 10
@@ -184,9 +208,9 @@ ai_files = [
     DIST_DIR / "robots.txt",
     DIST_DIR / "llms.txt",
     DIST_DIR / "ai" / "chatgpt-search-index.json",
-    DIST_DIR / "ai" / "faq.json"
+    DIST_DIR / "ai" / "faq.json",
 ]
-robots_content = (DIST_DIR / "robots.txt").read_text()
+robots_content = (DIST_DIR / "robots.txt").read_text(encoding="utf-8")
 if all(f.exists() for f in ai_files) and "OAI-SearchBot" in robots_content and "ChatGPT-User" in robots_content:
     score += 10
     checks.append(("AI Engine Discovery (robots.txt OAI-SearchBot, llms.txt, AI Index)", 10, 10))

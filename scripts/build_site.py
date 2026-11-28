@@ -49,9 +49,13 @@ DIST_DIR.mkdir(parents=True, exist_ok=True)
 
 # Copy static assets
 shutil.copytree(SITE_DIR / "images", DIST_DIR / "images")
+if (SITE_DIR / "js").exists():
+    shutil.copytree(SITE_DIR / "js", DIST_DIR / "js")
 shutil.copy(SITE_DIR / "site.webmanifest", DIST_DIR / "site.webmanifest")
 if (SITE_DIR / "images" / "favicon.ico").exists():
     shutil.copy(SITE_DIR / "images" / "favicon.ico", DIST_DIR / "favicon.ico")
+for g_file in SITE_DIR.glob("google*.html"):
+    shutil.copy(g_file, DIST_DIR / g_file.name)
 
 # CSS Design System
 CSS_CONTENT = f"""
@@ -320,6 +324,7 @@ def render_page(title, meta_desc, meta_keywords, canonical_path, content_html, c
     {content_html}
   </main>
   {render_footer()}
+  <script src="/js/rfq.js?v={VER}" defer></script>
 </body>
 </html>
 """
@@ -419,7 +424,8 @@ home_content = f"""
     <div class="rfq-form">
       <h2 style="font-size:24px; color:var(--primary); margin-bottom:10px; font-weight:800;">Request Rapid OEM/ODM Quote (24H Turnaround)</h2>
       <p style="color:var(--muted); font-size:14.5px; margin-bottom:25px;">Send your required quantity, target styles, and custom logo specifications directly to our engineering desk at <strong>{CONFIG['email']}</strong>.</p>
-      <form action="mailto:{CONFIG['email']}" method="post" enctype="text/plain">
+      <form action="/api/inquiry" method="POST" class="yixing-rfq-form" data-inquiry-email="{CONFIG['email']}">
+        <input type="text" name="website_url" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
           <div class="form-group">
             <label class="form-label">Your Name / Company *</label>
@@ -427,7 +433,7 @@ home_content = f"""
           </div>
           <div class="form-group">
             <label class="form-label">Corporate Email Address *</label>
-            <input type="email" name="email" class="form-control" required placeholder="e.g. procurement@alpinebrand.com">
+            <input type="email" name="email" class="form-control" required placeholder="buyer@yourcompany.com">
           </div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
@@ -445,6 +451,7 @@ home_content = f"""
           <textarea name="requirements" class="form-control" placeholder="Describe your custom branding requirements, sample needs, or target delivery dates..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Submit Inquiry Directly to {CONFIG['email']}</button>
+        <div class="rfq-status" aria-live="polite" style="display:none; margin-top:14px; padding:12px 16px; border-radius:6px; font-size:14px;"></div>
       </form>
     </div>
   </section>
@@ -751,7 +758,7 @@ pages = [
     {
         "slug": "contact-us",
         "title": "Contact Factory & Request Rapid B2B Quote | YIXING BAGS",
-        "meta_desc": "Contact Dingxing Yixing Luggage & Bags Co., Ltd. directly at export@pufferbagsoem.com. Request sample packs, tiered pricing, and OEM customization quotes.",
+        "meta_desc": f"Contact Dingxing Yixing Luggage & Bags Co., Ltd. directly at {CONFIG['email']}. Request sample packs, tiered pricing, and OEM customization quotes.",
         "keywords": "contact yixing bags, bag rfq china, quote puffer tote bags, wholesale bag inquiries",
         "h1": "Contact Our Global Sourcing Desk",
         "body": f"""
@@ -769,8 +776,7 @@ pages = [
             </p>
             <p style="font-size:14.5px; line-height:1.8; color:#334155; margin-bottom:20px;">
               <strong>Official Inquiries:</strong> <a href="mailto:{CONFIG['email']}" style="color:var(--accent); font-weight:700;">{CONFIG['email']}</a><br>
-              <strong>Direct Phone:</strong> {CONFIG['phone']}<br>
-              <strong>WhatsApp / WeChat:</strong> {CONFIG['whatsapp']}
+              <strong>Response SLA:</strong> 12 - 24 Hours (Direct Factory Engineering Desk)
             </p>
             <div style="background:#FAF7F2; padding:20px; border-radius:var(--radius); border-left:4px solid var(--accent);">
               <h4 style="font-size:15px; color:var(--primary); margin-bottom:6px;">Visiting Our Factory</h4>
@@ -779,14 +785,15 @@ pages = [
           </div>
           <div class="rfq-form">
             <h3 style="font-size:20px; color:var(--primary); margin-bottom:15px; font-weight:700;">Send Direct Message</h3>
-            <form action="mailto:{CONFIG['email']}" method="post" enctype="text/plain">
+            <form action="/api/inquiry" method="POST" class="yixing-rfq-form" data-inquiry-email="{CONFIG['email']}">
+              <input type="text" name="website_url" style="display:none !important;" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="form-group">
                 <label class="form-label">Full Name *</label>
                 <input type="text" name="name" class="form-control" required placeholder="John Doe">
               </div>
               <div class="form-group">
                 <label class="form-label">Email Address *</label>
-                <input type="email" name="email" class="form-control" required placeholder="john@brand.com">
+                <input type="email" name="email" class="form-control" required placeholder="buyer@yourcompany.com">
               </div>
               <div class="form-group">
                 <label class="form-label">Interested Products &amp; Target Quantity</label>
@@ -797,6 +804,7 @@ pages = [
                 <textarea name="message" class="form-control" placeholder="Include your logo requirements, color choices, and target delivery port..."></textarea>
               </div>
               <button type="submit" class="btn btn-primary" style="width:100%;">Submit Directly to {CONFIG['email']}</button>
+              <div class="rfq-status" aria-live="polite" style="display:none; margin-top:14px; padding:12px 16px; border-radius:6px; font-size:14px;"></div>
             </form>
           </div>
         </div>

@@ -2,7 +2,7 @@ import os
 import json
 from PIL import Image, ImageDraw, ImageFont
 
-BASE_DIR = str(Path(os.environ.get("SITE_ROOT", Path(__file__).resolve().parent.parent)).resolve())
+BASE_DIR = os.environ.get("SITE_ROOT", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SITE_DIR = os.path.join(BASE_DIR, "site")
 IMG_DIR = os.path.join(SITE_DIR, "images")
 os.makedirs(IMG_DIR, exist_ok=True)
@@ -15,10 +15,10 @@ config = {
     "brand_zh": "意兴箱包",
     "domain": "pufferbagsoem.com",
     "industry": "womens_puffer_totes_quilted_gym_duffels_and_travel_bags_oem",
-    "email": "export@pufferbagsoem.com",
-    "email_secondary": "export@pufferbagsoem.com",
-    "phone": "+86-312-6828900",
-    "whatsapp": "+86-13831208900",
+    "email": "sales@pufferbagsoem.com",
+    "email_secondary": "sales@pufferbagsoem.com",
+    "phone": "",
+    "whatsapp": "",
     "address": "No. 18 Baigou Industrial Zone North, Dingxing County, Baoding City, Hebei Province, China",
     "address_zh": "河北省保定市定兴县白沟工业区北路18号",
     "port": "Tianjin Port (FOB Tianjin)",

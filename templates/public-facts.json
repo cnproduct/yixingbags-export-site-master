@@ -1,0 +1,57 @@
+{
+  "company": {
+    "name_en": "Dingxing Yixing Luggage & Bags Co., Ltd.",
+    "name_zh": "定兴县意兴箱包店",
+    "brand": "YIXING BAGS",
+    "domain": "pufferbagsoem.com",
+    "email": "sales@pufferbagsoem.com",
+    "location": "No. 18 Baigou Industrial Zone North, Dingxing County, Baoding City, Hebei Province, China",
+    "cluster": "Baigou Luggage & Bag Industrial Belt",
+    "port": "Tianjin Port (FOB Tianjin)",
+    "air_hub": "Beijing Daxing (PKX) / Beijing Capital (PEK)",
+    "repeat_buyer_rate": "61%",
+    "dispute_rate_30d": "0.00%",
+    "orders_30d": "3,200+",
+    "fulfillment_48h_rate": "95.5%"
+  },
+  "oem_terms": {
+    "moq": "200 pcs per colorway",
+    "sample_lead_time": "3 - 5 business days",
+    "bulk_lead_time": "15 - 20 days",
+    "monthly_capacity": "100,000+ units",
+    "compliance": [
+      "EU REACH Regulation (EC) No 1907/2006 Annex XVII",
+      "California Proposition 65 (Lead & Phthalates)",
+      "AZO-Free Dyes",
+      "AATCC 22 Water Repellency Spray Test",
+      "ASTM D1683 Seam Strength",
+      "EU ESPR MA-DPP Node 100015 Digital Product Passports"
+    ]
+  },
+  "verified_skus": [
+    {
+      "sku": "YX-PT-9880",
+      "name": "Women's Down Puffer Tote Bag",
+      "material": "High-Density Water-Repellent Quilted Nylon + Cloud Cotton Padding + 210D Polyester Lining",
+      "weight": "0.38 kg",
+      "capacity": "25L (fits 15.6\" laptop)",
+      "price_fob_usd": "3.80 - 4.60"
+    },
+    {
+      "sku": "YX-TD-02",
+      "name": "Short-Trip Travel Duffel & Yoga Fitness Bag",
+      "material": "Scratch-Resistant Oxford Nylon + Waterproof TPU Dry-Wet Pocket + Trolley Sleeve",
+      "weight": "0.52 kg",
+      "capacity": "32L (under-seat personal item)",
+      "price_fob_usd": "4.90 - 5.80"
+    },
+    {
+      "sku": "YX-QH-03",
+      "name": "Winter Quilted Puffer Handbag",
+      "material": "Diamond-Quilted Memory Fabric + Down Cotton Padding",
+      "weight": "0.34 kg",
+      "capacity": "20L",
+      "price_fob_usd": "4.20 - 5.10"
+    }
+  ]
+}

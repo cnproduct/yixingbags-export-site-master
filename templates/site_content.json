@@ -6,10 +6,10 @@
     "brand_zh": "意兴箱包",
     "domain": "pufferbagsoem.com",
     "industry": "womens_puffer_totes_quilted_gym_duffels_and_travel_bags_oem",
-    "email": "export@pufferbagsoem.com",
-    "email_secondary": "export@pufferbagsoem.com",
-    "phone": "+86-312-6828900",
-    "whatsapp": "+86-13831208900",
+    "email": "sales@pufferbagsoem.com",
+    "email_secondary": "sales@pufferbagsoem.com",
+    "phone": "",
+    "whatsapp": "",
     "address": "No. 18 Baigou Industrial Zone North, Dingxing County, Baoding City, Hebei Province, China",
     "address_zh": "河北省保定市定兴县白沟工业区北路18号",
     "port": "Tianjin Port (FOB Tianjin)",
@@ -589,6 +589,18 @@
     {
       "q": "What shipping terms and departure ports do you support?",
       "a": "We primarily quote FOB Tianjin Port, the closest deep-water container terminal to our Baigou/Dingxing factory. We also support CIF, DDP to Amazon fulfillment centers, and express air freight via Beijing Daxing/Capital airports."
+    },
+    {
+      "q": "How does computerized multi-needle quilting prevent down-cotton clumping in nylon puffer totes?",
+      "a": "Computerized multi-needle quilting at 8-10 stitches per inch locks the down-alternative cloud cotton inside uniform baffled chambers, preventing filling migration during washing and maintaining loft across high-wear panels."
+    },
+    {
+      "q": "Should gym duffels use integrated waterproof TPU wet pockets or separate dry bags?",
+      "a": "Integrated waterproof TPU wet pockets isolate damp workout apparel from clean laptops or clothes on the go; our welded or bound TPU liners comply with EU REACH Annex XVII and California Prop 65, while wiping dry easily after use."
+    },
+    {
+      "q": "How do you test strap load strength and water repellency before bulk puffer bag runs?",
+      "a": "Every production batch undergoes AATCC 22 / ISO 4920 DWR spray testing (>= 90 points), ASTM D1683 seam slippage checks (>= 150 N), and 15 kg drop-load testing (25 drops from 1.2m) with bar-tack reinforced handle joins."
     }
   ]
 }
