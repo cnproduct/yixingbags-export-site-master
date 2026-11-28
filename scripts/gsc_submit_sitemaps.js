@@ -8,7 +8,7 @@
   const path = await import('node:path');
   const { execFileSync } = await import('node:child_process');
 
-  const ROOT = globalThis.__SITE_ROOT || process.env.SITE_ROOT || path.resolve(process.cwd());
+  const ROOT = globalThis.__SITE_ROOT || process.env.SITE_ROOT || path.resolve('.');
   const rawCrawlDir = path.join(ROOT, 'raw_crawl');
   fs.mkdirSync(rawCrawlDir, { recursive: true });
 
@@ -173,9 +173,8 @@ print('UPLOADED_GSC_FILE')`
   const inspectTargets = [
     `https://www.${domain}/`,
     `https://www.${domain}/products`,
-    `https://www.${domain}/product/yx-puffer-tote-988029235776`,
-    `https://www.${domain}/ma-dpp`,
-    `https://www.${domain}/contact-us`
+    `https://www.${domain}/product/puffer-771651461149`,
+    `https://www.${domain}/ma-dpp`
   ];
 
   if (hasInput) {

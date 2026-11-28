@@ -179,11 +179,12 @@ else:
 
 # Check 8: EU ESPR MA-DPP Node 100015 Decentralized Product Passports
 dpp_dirs = [d for d in (DIST_DIR / "dpp").iterdir() if d.is_dir()]
-if len(dpp_dirs) == 13 and (DIST_DIR / "ma-dpp" / "index.html").exists() and (DIST_DIR / "sitemap-dpp.xml").exists():
+expected_dpp = len(json.loads((BASE_DIR / "site" / "data" / "site_content.json").read_text())["products"])
+if len(dpp_dirs) == expected_dpp and (DIST_DIR / "ma-dpp" / "index.html").exists() and (DIST_DIR / "sitemap-dpp.xml").exists():
     score += 10
-    checks.append(("EU ESPR MA-DPP Node 100015 Product Passports (13 Passports)", 10, 10))
+    checks.append((f"EU ESPR MA-DPP Node 100015 Product Passports ({expected_dpp} Passports)", 10, 10))
 else:
-    checks.append(("EU ESPR MA-DPP Passports", 5, 10))
+    checks.append((f"EU ESPR MA-DPP Passports (found {len(dpp_dirs)}, expected {expected_dpp})", 5, 10))
 
 # Check 9: Multi-Resolution Favicon Suite & Webmanifest
 fav_files = [
