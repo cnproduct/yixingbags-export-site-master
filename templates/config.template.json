@@ -1,0 +1,29 @@
+{
+  "brand": "YIXING BAGS",
+  "name_en": "Dingxing Yixing Luggage & Bags Co., Ltd.",
+  "domain": "pufferbagsoem.com",
+  "email": "sales@pufferbagsoem.com",
+  "port": "Tianjin Port (FOB Tianjin)",
+  "city": "Baoding, Hebei",
+  "hs_code": "4202.92.00",
+  "industry": "B_bags",
+  "slogan": "ISO 9001 & REACH certified quilted puffer tote and gym bag OEM manufacturer in China with 100K monthly capacity, MOQ 100 pcs, and 15-day FOB Tianjin shipping.",
+  "phone": "",
+  "base_url": "https://www.pufferbagsoem.com",
+  "official_inquiry_email": "sales@pufferbagsoem.com",
+  "allowed_email_domains": [
+    "pufferbagsoem.com"
+  ],
+  "authorized_export_desk": {
+    "enabled": true,
+    "isolation_mode": "desk_only",
+    "label": "Authorized Export & Customs Desk (Shipper on B/L)",
+    "shipper_entities": [
+      "Dingxing Yixing Luggage & Bags Co., Ltd."
+    ],
+    "corridors": [
+      "Tianjin Port (FOB Tianjin)"
+    ],
+    "note": "Official export inquiries route solely to sales@pufferbagsoem.com."
+  }
+}

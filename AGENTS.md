@@ -1,10 +1,8 @@
-# AGENTS.md - Multi-Agent Operating Instructions
+# Agent Operating Instructions — yixingbags-export-site-master (V7.1.0)
 
-This skill is compatible with **Codex CLI**, **Claude Code**, and **Antigravity**.
+Compatible with **Antigravity**, **Codex CLI**, and **Claude Code**.
 
-## Operating Guidelines
-- **Zero Template Leakage & Form Isolation**: Always read domain and email (`sales@pufferbagsoem.com`) dynamically from `templates/site_config.json` / `site/data/site_content.json`. Never hardcode inquiry emails in JS or Python backends, never include phone/WhatsApp fields, and never borrow emails from other client projects.
-- **Clean URLs**: Never output `.html` extensions in canonical URLs, sitemaps, or navigation links.
-- **Benchmark Target**: Always maintain 100/100 score on `scripts/verify_security_and_benchmark.py`.
-- **Image Quality**: Ensure all commercial product images have zero Chinese characters overlaying product details.
-- **Credential Hygiene**: Always supply `DEPLOY_HOST`, `DEPLOY_PORT`, `DEPLOY_USER`, `DEPLOY_PASS`, `DEPLOY_PATH`, `API_PORT`, and `CLOUDFLARE_API_TOKEN` via environment variables at runtime; never commit secrets or local home directory paths.
+1. **Single-Source Inquiry Lock**: All forms and API handlers MUST route strictly to `sales@pufferbagsoem.com` from `site/data/config.json`. Never hardcode foreign emails or legacy `formsubmit.co` relays.
+2. **Canonical Host Lock**: Preserve `https://www.pufferbagsoem.com` across `canonical`, `sitemap.xml`, `robots.txt`, `/.well-known/ucp`, `/api/ucp/mcp/index.json`, and Nginx.
+3. **Pre-Deploy Gates**: Run `preflight-gate`, `governance-gate` (40/40), `symbolic-validate --strict`, `customs-desk --validate-only`, `gsc-index-gate --strict`, and `ui-gate --strict` before any production push.
+4. **Zero-Leak Discipline**: Never commit SSH passwords, API tokens, or absolute host paths. Always keep the GitHub repository **Private**.
